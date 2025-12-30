@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgive Me, Sid ❤️‍🩹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #ffeaa7, #fab1a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* GAME CARD */
+.game {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.sticker {
+    font-size: 48px;
+    display: inline-block;
+    margin-bottom: 10px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+h1 {
+    font-size: 22px;
+    color: #ff6f91;
+    margin: 6px 0;
+}
+
+.status {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+    margin: 12px 0 18px;
+    width: 100%;
+    height: 12px;
+    background: #ffe3ec;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#ff6f91,#ffb3c6);
+    transition: width 0.3s ease;
+}
+
+/* GAME AREA */
+.area {
+    height: 180px;
+    background: #fff3f6;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+/* FUN ELEMENTS */
+.item {
+    position: absolute;
+    font-size: 24px;
+    cursor: pointer;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {bottom: -20px;}
+    100% {bottom: 180px; opacity:0;}
+}
+
+/* BUTTONS */
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.locked {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+#yes {
+    background: #ff6f91;
+    color: white;
+}
+
+#no {
+    background: #fab1a0;
+    position: absolute;
+    left: 200px;
+}
+
+/* RESULT */
+.result {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ff4d6d;
+    display: none;
+}
+
+/* SIDE FUN TEXT */
+.floating-text {
+    position: absolute;
+    font-size: 14px;
+    color: #ff6f91;
+    font-weight: bold;
+    pointer-events: none;
+    animation: floatSide 4s linear forwards;
+}
+
+@keyframes floatSide {
+    0% {transform:translateY(0); opacity:1;}
+    100% {transform:translateY(-200px); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- SOUNDS -->
+<audio id="pop" src="https://www.soundjay.com/buttons/sounds/button-30.mp3"></audio>
+<audio id="boing" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="win" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+
+<div class="game">
+    <div class="sticker">❤️‍🩹🎻</div>
+    <h1> shemichudea ?? kunje alle njan??  , Sid!</h1>
+    <div class="status" id="status">Fixed hearts collected: 0/5 ❤️‍🩹</div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="area" id="area"></div>
+
+    <div class="buttons" id="btnArea">
+        <button id="yes" class="locked">Samadichu 💖</button>
+        <button id="no" class="locked">Ellllaa 😹</button>
+    </div>
+
+    <div class="result" id="result">
+        Great work major <br>sneham unde apo ! 😏❤️‍🩹<br> Will Try to be goood bwoyy 🎉
+    </div>
+</div>
+
+<script>
+const area = document.getElementById("area");
+const progressBar = document.getElementById("progress");
+const statusText = document.getElementById("status");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const result = document.getElementById("result");
+
+const pop = document.getElementById("pop");
+const boing = document.getElementById("boing");
+const win = document.getElementById("win");
+
+let progress = 0;
+const maxProgress = 100;
+
+// SPAWN ITEMS: only fixed broken hearts ❤️‍🩹 count
+setInterval(() => {
+    if(progress >= maxProgress) return;
+
+    const item = document.createElement("div");
+    item.className = "item";
+    const type = Math.random() < 0.7 ? 'fixedHeart' : 'fun';
+    
+    if(type==='fixedHeart'){
+        item.innerHTML = "❤️‍🩹"; // only this counts
+    } else {
+        const emojis = ["😏","😹","💥","🦊","🐰"];
+        item.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    }
+
+    item.style.left = Math.random()*85+"%";
+
+    item.onclick = ()=>{
+        if(type==='fixedHeart'){
+            pop.play();
+            progress = Math.min(progress + 20,maxProgress);
+            progressBar.style.width = progress+"%";
+            statusText.innerText = `Fixed hearts collected: ${progress/20}/5 ❤️‍🩹`;
+
+            // Sticker reacts
+            const sticker = document.querySelector(".sticker");
+            sticker.style.transform="scale(1.3)";
+            setTimeout(()=>sticker.style.transform="scale(1)",200);
+
+            if(progress>=maxProgress){
+                statusText.innerText="All fixed hearts collected! ❤️‍🩹";
+                yesBtn.classList.remove("locked");
+                noBtn.classList.remove("locked");
+            }
+        } else {
+            boing.play();
+        }
+        item.remove();
+    };
+
+    area.appendChild(item);
+    setTimeout(()=>item.remove(),5000);
+
+},1000);
+
+// SIDE FUN MESSAGES
+setInterval(()=>{
+    const txt = document.createElement("div");
+    txt.className="floating-text";
+    const msgs = ["Thengaaa onuu pettanu aggk time ella ❤️‍🩹","Porekkea mathiii ","meri betti 😏!","Mangaaa!"];
+    txt.innerText = msgs[Math.floor(Math.random()*msgs.length)];
+    txt.style.left = Math.random()*90+"vw";
+    txt.style.top = Math.random()*60+40+"px";
+    document.body.appendChild(txt);
+    setTimeout(()=>txt.remove(),4000);
+},2000);
+
+// SMART NO BUTTON AFTER UNLOCK
+noBtn.addEventListener("mouseover",()=>{
+    if(noBtn.classList.contains("locked")) return;
+    const areaRect = document.getElementById("btnArea").getBoundingClientRect();
+    const yesRect = yesBtn.getBoundingClientRect();
+    let x;
+    do{
+        x=Math.random()*(areaRect.width-80);
+    }while(x > yesRect.left - areaRect.left -60 && x < yesRect.left - areaRect.left+60);
+    noBtn.style.left=x+"px";
+    boing.play();
+});
+
+// YES CLICK
+yesBtn.onclick = ()=>{
+    win.play();
+    result.style.display="block";
+};
+</script>
+</body>
+</html>
